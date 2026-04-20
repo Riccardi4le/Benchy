@@ -1,120 +1,140 @@
-# 🪑 Panchine App
+<div align="center">
 
-App mobile per condividere le panchine preferite. Costruita con **React Native (Expo)** + **Node.js/Express** + **MongoDB**.
+# 🪑 Benchy
+
+**Discover and share your favourite benches — a social mobile app for bench lovers**
+
+[![React Native](https://img.shields.io/badge/React%20Native-Expo-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://expo.dev)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongodb.com)
+[![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://jwt.io)
+[![Cloudinary](https://img.shields.io/badge/Media-Cloudinary-3448C5?style=flat-square&logo=cloudinary&logoColor=white)](https://cloudinary.com)
+
+</div>
 
 ---
 
-## Struttura del progetto
+## Overview
+
+**Benchy** is a mobile app that lets users discover, add, and like their favourite benches. Built with a full React Native + Node.js stack, it features an interactive map, photo uploads, GPS auto-detection, and a social like system.
+
+---
+
+## Features
+
+- 🗺️ **Interactive map** — Custom pins, tap preview, GPS centering
+- 📋 **Browse list** — Text search, tag filters, infinite scroll pagination
+- 🪑 **Bench detail** — Photo carousel, mini-map, like button, author info
+- ➕ **Add a bench** — Camera/gallery upload, automatic GPS + reverse geocoding, tag selection
+- 👤 **Profile** — My benches, liked benches (auto-updated)
+- 🔐 **Auth** — JWT-based register / login / logout
+
+---
+
+## Project Structure
 
 ```
 panchine app/
-├── panchine-backend/     ← API Node.js + Express
-└── panchine-app/         ← App React Native (Expo)
+├── panchine-backend/     ← Node.js + Express REST API
+└── panchine-app/         ← React Native (Expo) mobile app
 ```
 
 ---
 
-## ⚙️ Setup Backend
+## Setup
 
-### 1. Installa le dipendenze
+### Backend
+
 ```bash
 cd panchine-backend
 npm install
-```
-
-### 2. Crea il file `.env`
-```bash
 cp .env.example .env
 ```
-Poi modifica `.env` con i tuoi valori:
-- `MONGODB_URI` — stringa di connessione MongoDB (locale o Atlas)
-- `JWT_SECRET` — stringa casuale lunga (es. genera con `openssl rand -hex 32`)
-- Credenziali **Cloudinary** per l'upload delle foto (gratuito su [cloudinary.com](https://cloudinary.com))
 
-### 3. Avvia il server
-```bash
-npm run dev      # sviluppo (con nodemon)
-npm start        # produzione
+Configure `.env`:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_random_secret   # openssl rand -hex 32
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
 ```
 
-Il server gira su `http://localhost:5000`.
-
-### Endpoint principali
-
-| Metodo | Endpoint | Descrizione |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Registrazione |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Profilo utente |
-| GET | `/api/benches` | Lista panchine (con filtri) |
-| GET | `/api/benches/map` | Panchine per la mappa |
-| GET | `/api/benches/:id` | Dettaglio panchina |
-| POST | `/api/benches` | Aggiungi panchina (+ foto) |
-| POST | `/api/benches/:id/like` | Like/unlike |
-| DELETE | `/api/benches/:id` | Elimina panchina |
-
----
-
-## 📱 Setup App React Native
-
-### 1. Installa Expo CLI (se non ce l'hai)
 ```bash
-npm install -g expo-cli
+npm run dev    # development (nodemon)
+npm start      # production
 ```
 
-### 2. Installa le dipendenze
+Server runs on `http://localhost:5000`
+
+### Mobile App
+
 ```bash
+npm install -g expo-cli   # if not installed
 cd panchine-app
 npm install
 ```
 
-### 3. Configura l'URL del backend
-Apri `panchine-app/services/api.js` e modifica:
-```js
-const BASE_URL = 'http://TUO_IP_LOCALE:5000/api';
-```
-> ⚠️ Su dispositivo fisico usa l'IP della tua macchina (es. `192.168.1.100`), non `localhost`.
+In `panchine-app/services/api.js`, set your local IP:
 
-### 4. Avvia l'app
+```js
+const BASE_URL = 'http://192.168.x.x:5000/api';  // use your machine IP, not localhost
+```
+
 ```bash
 npm start
 ```
-Poi scansiona il QR code con l'app **Expo Go** sul tuo telefono.
+
+Scan the QR code with **Expo Go** on your phone.
 
 ---
 
-## 🧩 Funzionalità implementate
+## API Reference
 
-- **Autenticazione** — Registrazione, login, logout con JWT
-- **Mappa interattiva** — Pin personalizzati, preview al tap, centratura GPS
-- **Lista panchine** — Ricerca testuale, filtri per tag, paginazione infinita
-- **Dettaglio panchina** — Carosello foto, mini-mappa, like, info autore
-- **Aggiungi panchina** — Upload foto (fotocamera o galleria), GPS automatico, geocoding inverso, tag
-- **Profilo** — Le mie panchine, preferiti (auto-aggiornati con i like)
-
----
-
-## 🚀 Deployment (opzionale)
-
-### Backend
-- [Railway](https://railway.app) — deploy gratuito di Node.js + MongoDB
-- [Render](https://render.com)
-- [Heroku](https://heroku.com)
-
-### App
-- [Expo EAS Build](https://docs.expo.dev/build/introduction/) — genera .apk/.ipa per iOS e Android
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/auth/register` | Register a new user |
+| `POST` | `/api/auth/login` | Login |
+| `GET` | `/api/auth/me` | Get current user profile |
+| `GET` | `/api/benches` | List benches (with filters) |
+| `GET` | `/api/benches/map` | Benches for map view |
+| `GET` | `/api/benches/:id` | Bench detail |
+| `POST` | `/api/benches` | Add a bench (with photo) |
+| `POST` | `/api/benches/:id/like` | Toggle like |
+| `DELETE` | `/api/benches/:id` | Delete a bench |
 
 ---
 
-## 🛠 Stack tecnologico
+## Tech Stack
 
-| Layer | Tecnologia |
+| Layer | Technology |
 |-------|-----------|
-| App mobile | React Native + Expo |
-| Navigazione | React Navigation v6 |
-| Mappa | react-native-maps |
+| Mobile app | React Native + Expo |
+| Navigation | React Navigation v6 |
+| Map | react-native-maps |
 | Backend | Node.js + Express |
 | Database | MongoDB + Mongoose |
 | Auth | JWT + bcrypt |
-| Foto | Cloudinary |
-| Icone | @expo/vector-icons (Ionicons) |
+| Media storage | Cloudinary |
+| Icons | @expo/vector-icons (Ionicons) |
+
+---
+
+## Deployment
+
+**Backend**
+- [Railway](https://railway.app) — free Node.js + MongoDB hosting
+- [Render](https://render.com)
+
+**App**
+- [Expo EAS Build](https://docs.expo.dev/build/introduction/) — generates `.apk` / `.ipa` for Android & iOS
+
+---
+
+## Author
+
+**Alessandro Riccardi** — Data Scientist & Full-Stack Developer
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/alessandro-riccardi-83b3b3257/)
+[![GitHub](https://img.shields.io/badge/GitHub-Riccardi4le-181717?style=flat-square&logo=github)](https://github.com/Riccardi4le)

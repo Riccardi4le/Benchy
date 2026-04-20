@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Panchine",
+    "slug": "panchine-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#4CAF50"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.panchine.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Usiamo la tua posizione per mostrarti le panchine vicine a te.",
+        "NSCameraUsageDescription": "Scatta foto delle panchine che vuoi condividere.",
+        "NSPhotoLibraryUsageDescription": "Scegli foto dalla galleria per le tue panchine."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#4CAF50"
+      },
+      "package": "com.panchine.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Usiamo la tua posizione per mostrarti le panchine vicine."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Consenti l'accesso alle foto per caricare immagini delle panchine."
+        }
+      ]
+    ]
+  }
+}

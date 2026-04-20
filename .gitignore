@@ -1,0 +1,25 @@
+# Dipendenze
+node_modules/
+
+# Variabili d'ambiente (MAI caricare su Git!)
+.env
+.env.local
+.env.*.local
+
+# Log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Script con credenziali (non caricare!)
+pubblica-su-github.sh
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

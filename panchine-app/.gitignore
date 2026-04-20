@@ -1,0 +1,24 @@
+# Dipendenze
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Variabili d'ambiente
+.env
+.env.local
+
+# Native build
+ios/
+android/
+
+# Log
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db

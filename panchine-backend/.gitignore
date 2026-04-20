@@ -1,0 +1,16 @@
+# Dipendenze
+node_modules/
+
+# Variabili d'ambiente (MAI caricare su Git!)
+.env
+.env.local
+
+# Upload locali (se non usi Cloudinary)
+uploads/
+
+# Log
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
